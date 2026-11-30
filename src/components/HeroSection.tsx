@@ -96,35 +96,51 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
 
       {/* 4. BOTTOM BAR: POINTER-EVENTS-NONE ANA SARMALAYICI */}
       <div className="w-full flex flex-col sm:flex-row justify-between items-center sm:items-end gap-4 lg:gap-6 px-5 sm:px-6 md:px-10 mt-6 lg:mt-0 pb-7 sm:pb-8 md:pb-10 z-20 relative pointer-events-none">
-        {/* Sol Alan: Kompakt & Asla Çakışmayan Siber Durum Kartı (pointer-events-auto) */}
+        {/* Sol Alan: Dengeli & Tam Stack Mühendislik Durum Kartı (pointer-events-auto) */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.35, ease: [0.25, 0.1, 0.25, 1] }}
-          className="w-full max-w-sm sm:w-auto sm:max-w-[260px] p-4 lg:p-3.5 rounded-2xl bg-[#121316]/90 border border-white/10 backdrop-blur-xl shadow-2xl space-y-2 pointer-events-auto"
+          className="w-full max-w-sm sm:w-auto sm:max-w-[285px] p-4 lg:p-3.5 rounded-2xl bg-[#121316]/90 border border-white/10 backdrop-blur-xl shadow-2xl space-y-2.5 pointer-events-auto"
         >
-          {/* Durum Rozeti */}
-          <div className="flex items-center gap-2">
-            <span className="relative flex h-2.5 w-2.5 flex-shrink-0">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-            </span>
-            <span className="text-xs lg:text-[11px] font-bold uppercase tracking-wider text-emerald-400 whitespace-nowrap">
-              Yeni Projelere Açık
+          {/* Üst Durum & Konum Satırı */}
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="relative flex h-2.5 w-2.5 flex-shrink-0">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+              </span>
+              <span className="text-xs lg:text-[11px] font-bold uppercase tracking-wider text-emerald-400 whitespace-nowrap">
+                Yeni Projelere Açık
+              </span>
+            </div>
+
+            <span className="flex items-center gap-1 text-[10px] text-[#D7E2EA]/65 font-mono whitespace-nowrap">
+              <MapPin className="w-3 h-3 text-[#B600A8]" /> Mersin, TR
             </span>
           </div>
 
-          {/* Açıklama / Rol */}
-          <p className="text-sm lg:text-xs text-[#D7E2EA] font-light leading-snug">
-            Yüksek performanslı <strong className="font-semibold text-white">mobil</strong>, <strong className="font-semibold text-white">AI</strong> ve <strong className="font-semibold text-white">full-stack</strong> sistemler.
-          </p>
+          {/* Ünvan & Açıklama */}
+          <div className="space-y-1">
+            <div className="text-xs lg:text-[11px] font-bold uppercase tracking-wide text-white">
+              Bilgisayar Mühendisi &bull; Mobil &amp; Full-Stack
+            </div>
+            <p className="text-xs lg:text-[11px] text-[#D7E2EA]/80 font-light leading-snug">
+              Uçtan uca <strong className="font-semibold text-white">mobil uygulamalar</strong>, kurumsal <strong className="font-semibold text-white">backend API’ler</strong> ve <strong className="font-semibold text-white">AI</strong> sistemleri.
+            </p>
+          </div>
 
-          {/* Konum & Teknoloji */}
-          <div className="flex items-center justify-between gap-3 text-xs lg:text-[10px] text-[#D7E2EA]/60 pt-1.5 border-t border-white/5 font-mono">
-            <span className="flex items-center gap-1 text-[#D7E2EA]/70">
-              <MapPin className="w-3 h-3 text-[#B600A8]" /> Mersin, TR
+          {/* Çoklu Teknoloji Yelpazesi */}
+          <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-white/10 font-mono text-[10px]">
+            <span className="px-2 py-0.5 rounded-md bg-white/[0.06] border border-white/10 text-purple-300 font-medium">
+              Kotlin &amp; Flutter
             </span>
-            <span className="text-cyan-400 font-semibold">Flutter &bull; AI</span>
+            <span className="px-2 py-0.5 rounded-md bg-white/[0.06] border border-white/10 text-pink-300 font-medium">
+              ASP.NET Core
+            </span>
+            <span className="px-2 py-0.5 rounded-md bg-white/[0.06] border border-white/10 text-cyan-300 font-medium">
+              PyTorch &bull; SQL
+            </span>
           </div>
         </motion.div>
 

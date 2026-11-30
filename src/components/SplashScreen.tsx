@@ -1,17 +1,32 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, Activity } from 'lucide-react';
+import anilWavingSplash from '../assets/anil_waving_splash.jpg';
 
 interface SplashScreenProps {
   onComplete: () => void;
 }
 
+const SPECTRUM_SCALES = [0.4, 0.7, 0.95, 0.6, 0.85, 0.5, 0.9, 0.75, 0.45, 0.8, 0.65];
+
 export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
   const [progress, setProgress] = useState(0);
   const [isDone, setIsDone] = useState(false);
+  const [avatarReady, setAvatarReady] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
-    const duration = 2200; // 2.2 seconds cinematic loading
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setAvatarReady(true);
+    }
+    const readyFallback = setTimeout(() => setAvatarReady(true), 350);
+    return () => clearTimeout(readyFallback);
+  }, []);
+
+  useEffect(() => {
+    if (!avatarReady) return;
+
+    const duration = 2000;
     const intervalTime = 20;
     const step = 100 / (duration / intervalTime);
 
@@ -23,7 +38,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
           setIsDone(true);
           setTimeout(() => {
             onComplete();
-          }, 450);
+          }, 550);
           return 100;
         }
         return next;
@@ -33,13 +48,13 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
     const safetyTimer = setTimeout(() => {
       setIsDone(true);
       onComplete();
-    }, 2600);
+    }, 2450);
 
     return () => {
       clearInterval(timer);
       clearTimeout(safetyTimer);
     };
-  }, [onComplete]);
+  }, [avatarReady, onComplete]);
 
   const getStatusText = (p: number) => {
     if (p < 25) return 'HOLOGRAM PROJEKSİYONU BAŞLATILIYOR...';
@@ -53,8 +68,8 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
       {!isDone && (
         <motion.div
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 1.08, filter: 'blur(8px)' }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          exit={{ opacity: 0, scale: 1.04 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#070708] select-none overflow-hidden"
         >
           {/* 1. SİNEMATİK VİDEO ARKA PLANI & TARAMA ÇİZGİLERİ (SCANLINES) */}
@@ -105,11 +120,17 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
 
             {/* Hologram Tarama Çizgisi Animasyonu */}
             <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden border-2 border-white/30 shadow-[0_0_40px_rgba(182,0,168,0.6)] bg-[#0C0C0C] group">
-              {/* Gerçek 3D El Sallayan Avatar */}
+              {/* Gerçek 3D El Sallayan Avatar (Hızlı Ön Yüklemeli) */}
               <img
-                src={`${import.meta.env.BASE_URL}anil_waving.jpg`}
+                ref={imgRef}
+                src={anilWavingSplash}
                 alt="Anıl Mete 3D Avatar Hologram"
-                className="w-full h-full object-cover scale-105"
+                loading="eager"
+                decoding="sync"
+                fetchPriority="high"
+                onLoad={() => setAvatarReady(true)}
+                onError={() => setAvatarReady(true)}
+                className="w-full h-full object-cover scale-105 opacity-100"
               />
 
               {/* Yukarıdan Aşağıya Kayan Sinematik Lazer Tarama Çizgisi */}
@@ -123,15 +144,14 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
               <div className="absolute inset-0 bg-gradient-to-t from-[#B600A8]/30 via-transparent to-cyan-500/10 pointer-events-none" />
             </div>
 
-            {/* Hologram Altı Ses Dalgası / Spektrum Barları */}
-            <div className="flex items-center gap-1 mt-4">
-              {[40, 70, 95, 60, 85, 50, 90, 75, 45, 80, 65].map((h, i) => (
+            {/* Hologram Altı Ses Dalgası / Spektrum Barları (GPU Composite scaleY) */}
+            <div className="flex items-center gap-1 mt-4 h-8">
+              {SPECTRUM_SCALES.map((scale, i) => (
                 <motion.div
                   key={i}
-                  animate={{ height: [`${h * 0.2}px`, `${h * 0.4}px`, `${h * 0.15}px`] }}
+                  animate={{ scaleY: [scale * 0.45, scale, scale * 0.35] }}
                   transition={{ repeat: Infinity, duration: 0.8 + (i % 3) * 0.2, ease: 'easeInOut' }}
-                  className="w-1 rounded-full bg-gradient-to-t from-[#B600A8] to-cyan-400 opacity-80"
-                  style={{ height: `${h * 0.3}px` }}
+                  className="w-1 h-7 rounded-full origin-center bg-gradient-to-t from-[#B600A8] to-cyan-400 opacity-80"
                 />
               ))}
             </div>
@@ -141,13 +161,13 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
           <div className="text-center space-y-1.5 z-10 px-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-mono text-cyan-400 uppercase tracking-widest">
               <Sparkles className="w-3 h-3 text-[#B600A8]" />
-              <span>3D CREATIVE INTRO</span>
+              <span>HOŞ GELDİNİZ</span>
             </div>
             <h1 className="hero-heading font-black uppercase tracking-tight text-3xl sm:text-5xl md:text-6xl">
               ANIL METE YILDIZ
             </h1>
             <p className="text-xs sm:text-sm uppercase tracking-widest text-[#D7E2EA]/70 font-medium">
-              Bilgisayar Mühendisi &bull; Mobil &bull; Full-Stack &bull; 3D Creator
+              Bilgisayar Mühendisi &bull; Mobil &bull; Full-Stack &bull; AI
             </p>
           </div>
 

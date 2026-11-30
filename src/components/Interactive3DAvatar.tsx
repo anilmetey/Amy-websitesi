@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Terminal, Cpu, Smartphone, Check } from 'lucide-react';
+import { Terminal, Cpu, Smartphone, Database, Check } from 'lucide-react';
 
 export type AvatarModelKey = 'waving' | 'studio';
 
@@ -30,10 +30,17 @@ const AVATARS: Record<
     src: `${import.meta.env.BASE_URL}anil_avatar.jpg`,
     title: 'Siber Stüdyo Portresi',
     label: '⚡ Siber Stüdyo 3D',
-    bubble: 'Anıl Mete • Full-Stack & 3D',
+    bubble: 'Anıl Mete • Mobil & Full-Stack',
     badgeIcon: '⚡',
   },
 };
+
+const STACK_PILLARS = [
+  { label: 'Kotlin & Flutter', icon: Smartphone, accent: 'text-purple-400 border-purple-500/35' },
+  { label: 'ASP.NET Core', icon: Terminal, accent: 'text-pink-400 border-[#B600A8]/35' },
+  { label: 'Python & PyTorch', icon: Cpu, accent: 'text-cyan-400 border-cyan-500/35' },
+  { label: 'SQL & REST API', icon: Database, accent: 'text-emerald-400 border-emerald-500/35' },
+];
 
 export const Interactive3DAvatar: React.FC<Interactive3DAvatarProps> = ({
   currentModel,
@@ -147,38 +154,7 @@ export const Interactive3DAvatar: React.FC<Interactive3DAvatarProps> = ({
           }}
         />
 
-        {/* 3D Yüzen Rozetler */}
-        <div
-          className="absolute top-8 -left-6 z-30 hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-[#121316]/95 border border-purple-500/50 text-xs font-semibold text-white shadow-xl backdrop-blur-md transition-transform duration-300 pointer-events-none"
-          style={{
-            transform: isHovered ? 'translateZ(45px) scale(1.05)' : 'translateZ(20px)',
-          }}
-        >
-          <Smartphone className="w-3.5 h-3.5 text-purple-400" />
-          <span>Flutter &amp; Mobil</span>
-        </div>
-
-        <div
-          className="absolute top-12 -right-6 z-30 hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-[#121316]/95 border border-cyan-500/50 text-xs font-semibold text-white shadow-xl backdrop-blur-md transition-transform duration-300 pointer-events-none"
-          style={{
-            transform: isHovered ? 'translateZ(50px) scale(1.05)' : 'translateZ(20px)',
-          }}
-        >
-          <Cpu className="w-3.5 h-3.5 text-cyan-400" />
-          <span>PyTorch AI</span>
-        </div>
-
-        <div
-          className="absolute bottom-8 -right-4 z-30 hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-[#121316]/95 border border-[#B600A8]/50 text-xs font-semibold text-white shadow-xl backdrop-blur-md transition-transform duration-300 pointer-events-none"
-          style={{
-            transform: isHovered ? 'translateZ(40px) scale(1.05)' : 'translateZ(15px)',
-          }}
-        >
-          <Terminal className="w-3.5 h-3.5 text-pink-400" />
-          <span>ASP.NET Core</span>
-        </div>
-
-        {/* Ana 3D Avatar Görseli */}
+        {/* Ana 3D Avatar Görseli (Görseli kapatan dağınık etiketlerden arındırılmış temiz çerçeve) */}
         <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0C0C0C] shadow-2xl">
           <AnimatePresence mode="wait">
             <motion.img
@@ -189,17 +165,30 @@ export const Interactive3DAvatar: React.FC<Interactive3DAvatarProps> = ({
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.94 }}
               transition={{ duration: 0.3 }}
-              className="w-[clamp(220px,65vw,300px)] sm:w-[310px] md:w-[340px] lg:w-[360px] xl:w-[400px] aspect-square lg:aspect-auto lg:max-h-[54vh] object-cover pointer-events-none drop-shadow-[0_25px_60px_rgba(182,0,168,0.35)]"
+              className="w-[clamp(215px,62vw,290px)] sm:w-[300px] md:w-[330px] lg:w-[350px] xl:w-[385px] aspect-square lg:aspect-auto lg:max-h-[47vh] object-cover pointer-events-none drop-shadow-[0_25px_60px_rgba(182,0,168,0.35)]"
             />
           </AnimatePresence>
 
           {/* Alt degradeli gölge */}
-          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0C0C0C] via-[#0C0C0C]/60 to-transparent pointer-events-none" />
+          <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0C0C0C] via-[#0C0C0C]/60 to-transparent pointer-events-none" />
         </div>
       </div>
 
+      {/* 2.5 SİMETRİK MÜHENDİSLİK YETKİNLİK ŞERİDİ (GÖRSELLE ÇAKIŞMAZ) */}
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 max-w-[330px] sm:max-w-[560px] z-40 pointer-events-none">
+        {STACK_PILLARS.map(({ label, icon: Icon, accent }) => (
+          <div
+            key={label}
+            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#121316]/90 border ${accent} text-[11px] font-semibold text-white/95 shadow-lg backdrop-blur-md`}
+          >
+            <Icon className="w-3 h-3 flex-shrink-0" />
+            <span className="whitespace-nowrap">{label}</span>
+          </div>
+        ))}
+      </div>
+
       {/* 3. İKİLİ ETKİLEŞİMLİ SEGMENTED MODEL SEÇİCİ (GARANTİ TIKLANABİLİR Z-50) */}
-      <div className="mt-4 w-full max-w-[320px] lg:w-auto lg:max-w-none p-1.5 rounded-full bg-[#121316]/90 border border-white/15 backdrop-blur-xl shadow-2xl flex items-center gap-1 z-50 pointer-events-auto">
+      <div className="mt-3 w-full max-w-[320px] lg:w-auto lg:max-w-none p-1.5 rounded-full bg-[#121316]/90 border border-white/15 backdrop-blur-xl shadow-2xl flex items-center gap-1 z-50 pointer-events-auto">
         <button
           onClick={(e) => {
             e.stopPropagation();
